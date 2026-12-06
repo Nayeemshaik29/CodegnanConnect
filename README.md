@@ -1,5 +1,7 @@
 # CodegnanConnect 🔗
 
+<p align="center"><img src="docs/banner.svg" width="100%" alt="CodegnanConnect banner"/></p>
+
 > A branding and service-request web app built with plain **HTML, CSS, Bootstrap and JavaScript**: no build step, open it and it runs.
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
