@@ -1,44 +1,59 @@
-# CodegnanConnect 🔗
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.svg">
+    <img src=".github/assets/banner-dark.svg" width="100%" alt="Service Connect: cards slide in for a provider, the provider filters and the request wizard.">
+  </picture>
+</p>
 
-<p align="center"><img src="docs/banner.svg" width="100%" alt="CodegnanConnect banner"/></p>
+ServiceConnect is a front-end prototype of a service marketplace. Visitors browse provider categories, filter providers by industry and rating, open a provider's details and fill in a request in a step-by-step form. A separate view shows platform analytics with charts. It is plain HTML, CSS and JavaScript with no build step and no backend.
 
-> A branding and service-request web app built with plain **HTML, CSS, Bootstrap and JavaScript**: no build step, open it and it runs.
+![HTML](https://img.shields.io/badge/HTML5-351E2B?logo=html5&logoColor=5EEAD4)
+![CSS](https://img.shields.io/badge/CSS3-351E2B?logo=css3&logoColor=5EEAD4)
+![JavaScript](https://img.shields.io/badge/JavaScript-351E2B?logo=javascript&logoColor=FFC857)
+![Chart.js](https://img.shields.io/badge/Chart.js-351E2B?logo=chartdotjs&logoColor=FFC857)
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+## What is on the page
 
-## ✨ Highlights
+| Section | What it does |
+|---|---|
+| Home | Hero with a search box |
+| Services | Featured service categories that filter the provider list |
+| Providers | Provider cards with industry and rating filters, and a details modal |
+| Request | A three-step request form with a progress bar and a success message |
+| Progress (`#admin`) | Platform totals and two Chart.js charts |
 
-- Public landing experience with branding and service sections
-- Separate user and admin views driven by client-side state in `app.js`
-- Responsive layout with Bootstrap
-- Zero dependencies: three files
+The data is a JavaScript object in `app.js`: five sample providers (TechNova Solutions, Creative Design Studio, Digital Marketing Pros, Thompson & Associates, Green Valley Restaurant) across five industries, plus the analytics numbers. Nothing is saved when you submit the form. Images use `via.placeholder.com` URLs.
 
-## 📁 Structure
-
+```mermaid
+flowchart LR
+    D["appData in app.js<br/>5 providers, analytics"] --> R["Render functions"]
+    R --> UI["index.html sections"]
+    UI -->|"search, category, industry, rating"| F["Filter handlers"]
+    F --> R
+    UI -->|"Request wizard"| W["3 steps, validation, success modal"]
+    D --> C["Chart.js charts"]
 ```
-index.html   page markup
-style.css    theme and component styles
-app.js       app logic and state
-```
 
-## 🚀 Run
+## Run it
 
 ```bash
 git clone https://github.com/Nayeemshaik29/CodegnanConnect.git
-cd CodegnanConnect && open index.html     # or: npx serve .
+cd CodegnanConnect
+npx serve .        # or open index.html in a browser
 ```
 
-> ⚠️ Authentication here is client-side only and meant for demos. Do not use it to protect real data.
+Chart.js and Font Awesome load from CDNs, so you need an internet connection.
 
-## 🗺️ Roadmap
+## Project structure
 
-- [ ] Replace client-side auth with a real backend
-- [ ] Persist requests in a database
-- [ ] Add screenshots
+```
+index.html   page markup (464 lines)
+app.js       sample data, rendering, filters, wizard and charts (1,447 lines)
+style.css    styles (1,645 lines)
+```
 
----
+## Author
 
-<p align="center">Built by <a href="https://github.com/Nayeemshaik29"><b>Shaik Nayeem Basha</b></a> · <a href="https://nayeem-shaik.vercel.app">Portfolio</a></p>
+**Shaik Nayeem Basha**, Associate Software Engineer.
+[GitHub](https://github.com/Nayeemshaik29) · [LinkedIn](https://www.linkedin.com/in/nayeem-shaik29/)
